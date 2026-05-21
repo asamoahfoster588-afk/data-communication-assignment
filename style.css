@@ -394,3 +394,40 @@ footer{
         height: 300px;
     }
 }
+/* DOCUMENT SECTION */
+
+.document-section{
+    width: 90%;
+    margin: auto;
+    text-align: center;
+}
+
+.document-box{
+    background: #151515;
+    padding: 50px 30px;
+    border-radius: 20px;
+    border: 1px solid #1f1f1f;
+    max-width: 700px;
+    margin: auto;
+}
+
+.document-box p{
+    color: #cfcfcf;
+    margin-bottom: 30px;
+    font-size: 18px;
+}
+
+.document-btn{
+    display: inline-block;
+    padding: 15px 30px;
+    background: #00ff88;
+    color: black;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.document-btn:hover{
+    transform: translateY(-5px);
+}
