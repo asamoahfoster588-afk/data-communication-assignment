@@ -1710,15 +1710,6 @@ footer{
     text-shadow: 0 4px 16px rgba(0, 0, 0, 0.72);
 }
 
-.signature-role{
-    display: block;
-    font-size: clamp(0.85rem, 1.3vw, 0.98rem);
-    font-weight: 500;
-    letter-spacing: 0.4px;
-    color: #00ff88;
-    margin-top: 2px;
-}
-
 .editorial-page-num{
     text-align: right;
     font-size: 13px;
