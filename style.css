@@ -1710,14 +1710,6 @@ footer{
     text-shadow: 0 4px 16px rgba(0, 0, 0, 0.72);
 }
 
-.editorial-page-num{
-    text-align: right;
-    font-size: 13px;
-    font-weight: 500;
-    color: #8b95a8;
-    margin-top: clamp(14px, 2vw, 20px);
-}
-
 .about-meta-strip{
     width: min(92%, 960px);
     margin: clamp(24px, 4vw, 36px) auto 0;
