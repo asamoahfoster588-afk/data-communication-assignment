@@ -1461,6 +1461,7 @@ footer{
     border: 1px solid rgba(0, 255, 136, 0.45);
     background: transparent;
     color: #00ff88;
+    text-decoration: none;
     font-size: 14.5px;
     font-weight: 600;
     cursor: pointer;
@@ -1486,7 +1487,48 @@ footer{
     color: #ff7b7b;
 }
 
+/* ABOUT PAGE */
+
+.about-page{
+    padding: 120px 0 clamp(56px, 7vw, 90px);
+}
+
+.about-page-header{
+    width: min(92%, 1280px);
+    margin: 0 auto clamp(28px, 4vw, 44px);
+    text-align: center;
+}
+
+.about-page-header h1{
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.2;
+}
+
+.about-page-header h1 span{
+    color: #00ff88;
+}
+
+.about-page-section{
+    padding: 0;
+}
+
+.about-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
 @media(max-width: 900px){
+    .about-page{
+        padding-top: 96px;
+    }
+
+    .about-actions{
+        justify-content: center;
+    }
+
     .contact-page{
         padding-top: 96px;
     }
