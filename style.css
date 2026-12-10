@@ -1567,9 +1567,197 @@ footer{
 .about-actions{
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 12px;
     margin-top: 24px;
+}
+
+/* EDITORIAL ABOUT TEMPLATE */
+
+.about-editorial{
+    position: relative;
+    width: min(92%, 960px);
+    margin: 0 auto;
+    background: #fcfbf9;
+    color: #1c1917;
+    padding: clamp(28px, 4vw, 48px) clamp(24px, 5vw, 56px) clamp(26px, 3.5vw, 38px);
+    border-radius: 6px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+.editorial-left-tab{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(14px, 2.2vw, 24px);
+    height: clamp(110px, 18vw, 175px);
+    background: #96725b;
+}
+
+.editorial-top-meta{
+    text-align: right;
+    font-size: clamp(12px, 1.4vw, 14px);
+    color: #3f3a36;
+    letter-spacing: 0.3px;
+    margin-bottom: clamp(14px, 2.2vw, 22px);
+}
+
+.editorial-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(24px, 4vw, 44px);
+    align-items: stretch;
+}
+
+.editorial-copy{
+    padding-left: clamp(6px, 1.5vw, 16px);
+}
+
+.editorial-headline{
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(2.4rem, 5.2vw, 4rem);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -1.5px;
+    color: #111111;
+    margin-bottom: clamp(16px, 2.5vw, 24px);
+}
+
+.editorial-subhead{
+    font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #262220;
+    margin-bottom: clamp(16px, 2.4vw, 24px);
+}
+
+.editorial-body{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: clamp(0.88rem, 1.3vw, 0.95rem);
+    line-height: 1.65;
+    color: #292524;
+}
+
+.editorial-highlight{
+    font-weight: 700;
+    color: #111111;
+}
+
+.editorial-signoff{
+    font-weight: 700;
+    color: #111111;
+}
+
+.editorial-visual{
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding-left: clamp(0px, 2vw, 24px);
+}
+
+.editorial-block{
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    background: #96725b;
+    padding: clamp(90px, 14vw, 165px) 0 clamp(26px, 3.5vw, 38px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.editorial-photo-wrap{
+    position: relative;
+    width: calc(100% + 28px);
+    width: calc(100% + clamp(0px, 3vw, 40px));
+    margin-left: -28px;
+    margin-left: calc(-1 * clamp(0px, 3vw, 40px));
+    background: #0d0d0d;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+}
+
+.editorial-photo-wrap img{
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    aspect-ratio: 20 / 21;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.editorial-signature{
+    position: relative;
+    z-index: 2;
+    margin-top: -38px;
+    margin-top: clamp(-48px, -4.5vw, -30px);
+    padding: 0 clamp(18px, 3vw, 28px);
+    text-align: center;
+    color: #ffffff;
+}
+
+.signature-name{
+    display: block;
+    font-family: 'Caveat', 'Brush Script MT', cursive;
+    font-size: clamp(2.8rem, 5.5vw, 4.1rem);
+    font-weight: 700;
+    line-height: 0.9;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.signature-role{
+    display: block;
+    font-size: clamp(0.85rem, 1.3vw, 0.98rem);
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    color: #f5efe9;
+    margin-top: 2px;
+}
+
+.editorial-page-num{
+    text-align: right;
+    font-size: 13px;
+    font-weight: 500;
+    color: #3f3a36;
+    margin-top: clamp(14px, 2vw, 20px);
+}
+
+.about-meta-strip{
+    width: min(92%, 960px);
+    margin: clamp(24px, 4vw, 36px) auto 0;
+    padding: 0;
+}
+
+@media(max-width: 780px){
+    .editorial-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .editorial-copy{
+        padding-left: 8px;
+    }
+
+    .editorial-visual{
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .editorial-block{
+        max-width: 420px;
+        padding: 36px 20px 26px;
+    }
+
+    .editorial-photo-wrap{
+        width: 100%;
+        margin-left: 0;
+    }
 }
 
 @media(max-width: 900px){
