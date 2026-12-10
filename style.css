@@ -1614,27 +1614,15 @@ footer{
 
 .editorial-copy{
     padding-left: clamp(6px, 1.5vw, 16px);
-}
-
-.editorial-headline{
     display: flex;
     flex-direction: column;
-    font-size: clamp(2.4rem, 5.2vw, 4rem);
-    font-weight: 800;
-    line-height: 0.96;
-    letter-spacing: -1.5px;
-    color: #ffffff;
-    margin-bottom: clamp(16px, 2.5vw, 24px);
-}
-
-.editorial-headline span:last-child{
-    color: #00ff88;
+    justify-content: center;
 }
 
 .editorial-subhead{
     font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
-    font-weight: 400;
+    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: #00ff88;
@@ -1674,7 +1662,7 @@ footer{
     background: linear-gradient(180deg, #0d3a28 0%, #09241a 100%);
     border: 1px solid rgba(0, 255, 136, 0.28);
     border-radius: 16px;
-    padding: clamp(90px, 14vw, 165px) 0 clamp(26px, 3.5vw, 38px);
+    padding: clamp(56px, 8vw, 96px) 0 clamp(26px, 3.5vw, 38px);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
