@@ -4,6 +4,7 @@ const header = document.getElementById('navbar-header');
 const scrollProgress = document.getElementById('scroll-progress');
 const menuToggle = document.getElementById('menu-toggle');
 const navMenu = document.getElementById('nav-menu');
+const backToTopBtn = document.getElementById('back-to-top');
 const navLinks = document.querySelectorAll('.nav-links a');
 const trackedSections = Array.from(navLinks)
     .map(link => document.querySelector(link.getAttribute('href')))
@@ -47,6 +48,10 @@ function updateNavbarOnScroll() {
         header.classList.toggle('scrolled', scrollY > 20);
     }
 
+    if (backToTopBtn) {
+        backToTopBtn.classList.toggle('visible', scrollY > 320);
+    }
+
     if (scrollProgress) {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? Math.min((scrollY / docHeight) * 100, 100) : 0;
@@ -71,6 +76,12 @@ function updateNavbarOnScroll() {
     navLinks.forEach(link => {
         const matches = link.getAttribute('href') === `#${currentId}`;
         link.classList.toggle('active', matches);
+    });
+}
+
+if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
 
