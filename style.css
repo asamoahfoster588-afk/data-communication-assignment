@@ -23,6 +23,46 @@ body{
     line-height: 1.7;
     overflow-x: hidden;
     overflow-x: clip;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+::selection{
+    background: transparent;
+    color: inherit;
+}
+
+::-moz-selection{
+    background: transparent;
+    color: inherit;
+}
+
+input,
+textarea{
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+
+input::selection,
+textarea::selection{
+    background: rgba(0, 255, 136, 0.3);
+    color: #ffffff;
+}
+
+img{
+    pointer-events: none;
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    -webkit-touch-callout: none;
 }
 
 button,

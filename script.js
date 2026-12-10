@@ -341,3 +341,56 @@ if (contactForm) {
         }
     });
 }
+
+// CONTENT & IMAGE PROTECTION (DISABLE TEXT COPY & IMAGE SAVE/DRAG)
+
+function isEditableTarget(target) {
+    if (!target || !target.tagName) return false;
+    const tag = target.tagName.toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
+}
+
+document.querySelectorAll('img').forEach(img => {
+    img.setAttribute('draggable', 'false');
+});
+
+document.addEventListener('contextmenu', (e) => {
+    if (!isEditableTarget(e.target)) {
+        e.preventDefault();
+    }
+});
+
+document.addEventListener('selectstart', (e) => {
+    if (!isEditableTarget(e.target)) {
+        e.preventDefault();
+    }
+});
+
+document.addEventListener('copy', (e) => {
+    if (!isEditableTarget(e.target)) {
+        e.preventDefault();
+    }
+});
+
+document.addEventListener('cut', (e) => {
+    if (!isEditableTarget(e.target)) {
+        e.preventDefault();
+    }
+});
+
+document.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+});
+
+document.addEventListener('keydown', (e) => {
+    const key = e.key ? e.key.toLowerCase() : '';
+    const hasModifier = e.ctrlKey || e.metaKey;
+
+    if (hasModifier && !isEditableTarget(e.target)) {
+        if (key === 'c' || key === 'x' || key === 'a' || key === 's' || key === 'u') {
+            e.preventDefault();
+        }
+    } else if (hasModifier && key === 's') {
+        e.preventDefault();
+    }
+});
