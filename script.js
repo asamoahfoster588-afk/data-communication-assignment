@@ -102,7 +102,7 @@ if (backToTopBtn) {
 // SCROLL REVEAL ANIMATION
 
 const cards = document.querySelectorAll(
-    '.topic-card, .service-box, .info-box'
+    '.topic-card, .info-box'
 );
 
 function revealVisibleCards() {
