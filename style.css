@@ -1039,7 +1039,7 @@ footer{
 
     .nav-links{
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
     }
 
@@ -1529,27 +1529,43 @@ footer{
 
 /* ABOUT PAGE */
 
-.about-page{
+.about-page,
+.resources-page{
     padding: 120px 0 clamp(56px, 7vw, 90px);
 }
 
-.about-page-header{
+.about-page-header,
+.resources-page-header{
     width: min(92%, 1280px);
     margin: 0 auto clamp(28px, 4vw, 44px);
     text-align: center;
 }
 
-.about-page-header h1{
+.about-page-header h1,
+.resources-page-header h1{
     font-size: clamp(2rem, 4.5vw, 3.25rem);
     line-height: 1.2;
+    margin-bottom: 12px;
 }
 
-.about-page-header h1 span{
+.about-page-header h1 span,
+.resources-page-header h1 span{
     color: #00ff88;
+}
+
+.resources-page-header p{
+    color: #cfcfcf;
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: clamp(0.98rem, 1.7vw, 1.1rem);
 }
 
 .about-page-section{
     padding: 0;
+}
+
+.resources-page-section{
+    padding: clamp(28px, 4vw, 48px) 0;
 }
 
 .about-actions{
@@ -1561,7 +1577,8 @@ footer{
 }
 
 @media(max-width: 900px){
-    .about-page{
+    .about-page,
+    .resources-page{
         padding-top: 96px;
     }
 
