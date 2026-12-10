@@ -7,7 +7,10 @@ const navMenu = document.getElementById('nav-menu');
 const backToTopBtn = document.getElementById('back-to-top');
 const navLinks = document.querySelectorAll('.nav-links a');
 const trackedSections = Array.from(navLinks)
-    .map(link => document.querySelector(link.getAttribute('href')))
+    .map(link => {
+        const href = link.getAttribute('href');
+        return href && href.charAt(0) === '#' ? document.querySelector(href) : null;
+    })
     .filter(Boolean);
 
 function closeMobileMenu() {
@@ -59,25 +62,27 @@ function updateNavbarOnScroll() {
         scrollProgress.style.width = `${progress}%`;
     }
 
-    // Highlight the section currently in view
-    const offset = 140;
-    let currentId = (trackedSections[0] && trackedSections[0].id) || '';
-    const atPageBottom = viewportHeight + scrollY >= document.documentElement.scrollHeight - 20;
+    // Highlight the section currently in view when on the main page
+    if (trackedSections.length > 0) {
+        const offset = 140;
+        let currentId = (trackedSections[0] && trackedSections[0].id) || '';
+        const atPageBottom = viewportHeight + scrollY >= document.documentElement.scrollHeight - 20;
 
-    if (atPageBottom && trackedSections.length > 0) {
-        currentId = trackedSections[trackedSections.length - 1].id;
-    } else {
-        for (const section of trackedSections) {
-            if (section.offsetTop - offset <= scrollY) {
-                currentId = section.id;
+        if (atPageBottom) {
+            currentId = trackedSections[trackedSections.length - 1].id;
+        } else {
+            for (const section of trackedSections) {
+                if (section.offsetTop - offset <= scrollY) {
+                    currentId = section.id;
+                }
             }
         }
-    }
 
-    navLinks.forEach(link => {
-        const matches = link.getAttribute('href') === `#${currentId}`;
-        link.classList.toggle('active', matches);
-    });
+        navLinks.forEach(link => {
+            const matches = link.getAttribute('href') === `#${currentId}`;
+            link.classList.toggle('active', matches);
+        });
+    }
 }
 
 if (backToTopBtn) {
@@ -248,4 +253,91 @@ if (slideshow && slides.length > 0) {
 
     showSlide(0);
     startAutoSlide();
+}
+
+// CONTACT FORM MESSAGE HANDLER
+
+const contactForm = document.getElementById('contact-form');
+const contactSubmit = document.getElementById('contact-submit');
+const openMailtoBtn = document.getElementById('open-mailto-btn');
+const formStatus = document.getElementById('form-status');
+
+function setFormStatus(message, type) {
+    if (!formStatus) return;
+    formStatus.textContent = message;
+    formStatus.className = 'form-status';
+    if (type) {
+        formStatus.classList.add(type);
+    }
+}
+
+function buildMailtoUrl() {
+    const nameEl = document.getElementById('contact-name');
+    const emailEl = document.getElementById('contact-email');
+    const phoneEl = document.getElementById('contact-phone');
+    const subjectEl = document.getElementById('contact-subject');
+    const messageEl = document.getElementById('contact-message');
+
+    const name = nameEl ? nameEl.value.trim() : '';
+    const email = emailEl ? emailEl.value.trim() : '';
+    const phone = phoneEl ? phoneEl.value.trim() : '';
+    const subject = (subjectEl && subjectEl.value.trim()) || 'Message from Website';
+    const message = messageEl ? messageEl.value.trim() : '';
+
+    const bodyLines = [];
+    if (name) bodyLines.push(`Name: ${name}`);
+    if (email) bodyLines.push(`Email: ${email}`);
+    if (phone) bodyLines.push(`Phone: ${phone}`);
+    if (bodyLines.length > 0) bodyLines.push('');
+    bodyLines.push(message || 'Hello Asamoah,');
+
+    return `mailto:asamoahfoster588@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+}
+
+if (openMailtoBtn) {
+    openMailtoBtn.addEventListener('click', () => {
+        window.location.href = buildMailtoUrl();
+    });
+}
+
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        if (typeof window.fetch !== 'function') {
+            return;
+        }
+
+        e.preventDefault();
+        setFormStatus('Sending your message...', '');
+
+        if (contactSubmit) {
+            contactSubmit.disabled = true;
+            contactSubmit.textContent = 'Sending...';
+        }
+
+        try {
+            const formData = new FormData(contactForm);
+            const response = await fetch('https://formsubmit.co/ajax/asamoahfoster588@gmail.com', {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json'
+                },
+                body: formData
+            });
+
+            const result = await response.json().catch(() => ({}));
+            if (response.ok && result.success !== 'false') {
+                setFormStatus('Message sent successfully! Thank you for reaching out.', 'success');
+                contactForm.reset();
+            } else {
+                setFormStatus('Could not send automatically. Click "Open in Email App" to send directly.', 'error');
+            }
+        } catch (err) {
+            setFormStatus('Network error. Click "Open in Email App" to send directly to asamoahfoster588@gmail.com.', 'error');
+        } finally {
+            if (contactSubmit) {
+                contactSubmit.disabled = false;
+                contactSubmit.textContent = 'Send Message';
+            }
+        }
+    });
 }
