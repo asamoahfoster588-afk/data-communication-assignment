@@ -42,7 +42,8 @@ if (menuToggle && navMenu) {
 }
 
 function updateNavbarOnScroll() {
-    const scrollY = window.scrollY;
+    const scrollY = window.scrollY !== undefined ? window.scrollY : (window.pageYOffset || 0);
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
 
     if (header) {
         header.classList.toggle('scrolled', scrollY > 20);
@@ -53,15 +54,15 @@ function updateNavbarOnScroll() {
     }
 
     if (scrollProgress) {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const docHeight = document.documentElement.scrollHeight - viewportHeight;
         const progress = docHeight > 0 ? Math.min((scrollY / docHeight) * 100, 100) : 0;
         scrollProgress.style.width = `${progress}%`;
     }
 
     // Highlight the section currently in view
     const offset = 140;
-    let currentId = trackedSections[0]?.id || '';
-    const atPageBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 20;
+    let currentId = (trackedSections[0] && trackedSections[0].id) || '';
+    const atPageBottom = viewportHeight + scrollY >= document.documentElement.scrollHeight - 20;
 
     if (atPageBottom && trackedSections.length > 0) {
         currentId = trackedSections[trackedSections.length - 1].id;
@@ -81,7 +82,15 @@ function updateNavbarOnScroll() {
 
 if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if ('scrollBehavior' in document.documentElement.style) {
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+        } else {
+            window.scrollTo(0, 0);
+        }
     });
 }
 
@@ -92,9 +101,10 @@ const cards = document.querySelectorAll(
 );
 
 function revealVisibleCards() {
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
     cards.forEach(card => {
         const rect = card.getBoundingClientRect();
-        if (rect.top < window.innerHeight - 30) {
+        if (rect.top < viewportHeight - 30) {
             card.classList.remove('reveal-pending');
             card.classList.add('reveal-visible');
         }

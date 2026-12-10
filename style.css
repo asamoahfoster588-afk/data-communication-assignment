@@ -1,20 +1,39 @@
+:root{
+    color-scheme: dark;
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html{
     scroll-behavior: smooth;
     scroll-padding-top: 108px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body{
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
     background-color: #0b0b0b;
     color: white;
     line-height: 1.7;
+    overflow-x: hidden;
     overflow-x: clip;
+}
+
+button,
+a{
+    touch-action: manipulation;
+}
+
+button{
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 /* NAVBAR */
@@ -108,6 +127,10 @@ header.scrolled{
 .nav-links a::after{
     content: "";
     position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     inset: 0;
     background: radial-gradient(ellipse at 50% 0%, rgba(0, 255, 136, 0.22) 0%, rgba(0, 255, 136, 0.04) 48%, transparent 75%);
     opacity: 0;
@@ -223,7 +246,11 @@ header.scrolled{
 .slideshow-container{
     position: relative;
     width: 100%;
-    height: clamp(360px, min(52vw, 72vh), 600px);
+    height: 540px;
+    height: 52vw;
+    min-height: 360px;
+    max-height: 600px;
+    max-height: min(72vh, 600px);
     border-radius: 20px;
     overflow: hidden;
     background: #101214;
@@ -245,6 +272,10 @@ header.scrolled{
 
 .slide{
     position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     inset: 0;
     opacity: 0;
     visibility: hidden;
@@ -285,6 +316,10 @@ header.scrolled{
 .slide.slide-portrait::before{
     content: "";
     position: absolute;
+    top: -24px;
+    right: -24px;
+    bottom: -24px;
+    left: -24px;
     inset: -24px;
     background-image: url("images/Gemini_Generated_Image_7sp4l87sp4l87sp4.jpg");
     background-size: cover;
@@ -312,7 +347,7 @@ header.scrolled{
     max-width: clamp(250px, 34%, 345px);
     padding: 16px 20px;
     border-radius: 16px;
-    background: rgba(11, 11, 11, 0.72);
+    background: rgba(11, 11, 11, 0.84);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -578,6 +613,7 @@ header.scrolled{
     margin: clamp(30px, 4vw, 50px) auto;
 
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: 20px;
 }
@@ -667,6 +703,7 @@ section{
 
 .about-details{
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
     gap: 12px;
 }
@@ -710,6 +747,7 @@ section{
 
 .topics-container{
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: clamp(16px, 2.5vw, 25px);
 }
@@ -741,6 +779,7 @@ section{
 
 .services-container{
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
     gap: clamp(16px, 2.5vw, 25px);
 }
@@ -806,15 +845,35 @@ section{
     text-align: center;
 }
 
+.video-container{
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: clamp(12px, 2vw, 20px);
+    overflow: hidden;
+    background: #000000;
+}
+
 .video-container iframe{
     display: block;
     width: 100%;
-    max-width: 900px;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    margin: 0 auto;
+    height: 100%;
     border: 0;
-    border-radius: clamp(12px, 2vw, 20px);
+}
+
+@supports not (aspect-ratio: 16 / 9){
+    .video-container{
+        height: 0;
+        padding-bottom: 56.25%;
+    }
+
+    .video-container iframe{
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
 }
 
 /* RESOURCES */
@@ -918,7 +977,9 @@ footer{
     }
 
     .nav-menu.open{
+        max-height: 460px;
         max-height: min(75vh, 460px);
+        max-height: min(75dvh, 460px);
         overflow-y: auto;
         opacity: 1;
         pointer-events: auto;
@@ -963,6 +1024,8 @@ footer{
 
     .slideshow-container{
         height: auto;
+        min-height: 0;
+        max-height: none;
         border-radius: 16px;
     }
 
@@ -974,6 +1037,10 @@ footer{
     .slide{
         grid-area: 1 / 1;
         position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
         inset: auto;
         display: flex;
         flex-direction: column;
@@ -1004,6 +1071,10 @@ footer{
     }
 
     .slide.slide-portrait::before{
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
         inset: 0 0 auto 0;
         height: clamp(200px, 54vw, 340px);
         transform: none;
@@ -1191,5 +1262,23 @@ footer{
     .back-to-top svg{
         width: 18px;
         height: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after{
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .slide.active img{
+        transform: none;
     }
 }
