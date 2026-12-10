@@ -74,7 +74,7 @@ function updateNavbarOnScroll() {
     });
 }
 
-// SIMPLE SCROLL ANIMATION
+// SCROLL REVEAL ANIMATION
 
 const cards = document.querySelectorAll(
     '.topic-card, .service-box, .info-box'
@@ -82,11 +82,10 @@ const cards = document.querySelectorAll(
 
 function revealVisibleCards() {
     cards.forEach(card => {
-        const cardTop = card.getBoundingClientRect().top;
-
-        if(cardTop < window.innerHeight - 100){
-            card.style.opacity = "1";
-            card.style.transform = "translateY(0)";
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 30) {
+            card.classList.remove('reveal-pending');
+            card.classList.add('reveal-visible');
         }
     });
 }
@@ -96,12 +95,16 @@ window.addEventListener('scroll', () => {
     revealVisibleCards();
 });
 
-// INITIAL STYLE
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) {
+        closeMobileMenu();
+    }
+    updateNavbarOnScroll();
+    revealVisibleCards();
+});
 
 cards.forEach(card => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(50px)";
-    card.style.transition = "0.6s ease";
+    card.classList.add('reveal-pending');
 });
 
 updateNavbarOnScroll();
