@@ -1579,11 +1579,12 @@ footer{
     position: relative;
     width: min(92%, 960px);
     margin: 0 auto;
-    background: #fcfbf9;
-    color: #1c1917;
+    background: #151515;
+    color: #ffffff;
+    border: 1px solid #1f1f1f;
     padding: clamp(28px, 4vw, 48px) clamp(24px, 5vw, 56px) clamp(26px, 3.5vw, 38px);
-    border-radius: 6px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 255, 136, 0.06);
     overflow: hidden;
 }
 
@@ -1593,13 +1594,13 @@ footer{
     left: 0;
     width: clamp(14px, 2.2vw, 24px);
     height: clamp(110px, 18vw, 175px);
-    background: #96725b;
+    background: linear-gradient(180deg, #00ff88 0%, #00c46a 100%);
 }
 
 .editorial-top-meta{
     text-align: right;
     font-size: clamp(12px, 1.4vw, 14px);
-    color: #3f3a36;
+    color: #8b95a8;
     letter-spacing: 0.3px;
     margin-bottom: clamp(14px, 2.2vw, 22px);
 }
@@ -1622,8 +1623,12 @@ footer{
     font-weight: 800;
     line-height: 0.96;
     letter-spacing: -1.5px;
-    color: #111111;
+    color: #ffffff;
     margin-bottom: clamp(16px, 2.5vw, 24px);
+}
+
+.editorial-headline span:last-child{
+    color: #00ff88;
 }
 
 .editorial-subhead{
@@ -1632,7 +1637,7 @@ footer{
     font-weight: 400;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #262220;
+    color: #00ff88;
     margin-bottom: clamp(16px, 2.4vw, 24px);
 }
 
@@ -1642,17 +1647,17 @@ footer{
     gap: 15px;
     font-size: clamp(0.88rem, 1.3vw, 0.95rem);
     line-height: 1.65;
-    color: #292524;
+    color: #cfcfcf;
 }
 
 .editorial-highlight{
     font-weight: 700;
-    color: #111111;
+    color: #ffffff;
 }
 
 .editorial-signoff{
     font-weight: 700;
-    color: #111111;
+    color: #00ff88;
 }
 
 .editorial-visual{
@@ -1666,7 +1671,9 @@ footer{
     position: relative;
     width: 100%;
     max-width: 390px;
-    background: #96725b;
+    background: linear-gradient(180deg, #0d3a28 0%, #09241a 100%);
+    border: 1px solid rgba(0, 255, 136, 0.28);
+    border-radius: 16px;
     padding: clamp(90px, 14vw, 165px) 0 clamp(26px, 3.5vw, 38px);
     display: flex;
     flex-direction: column;
@@ -1679,8 +1686,11 @@ footer{
     width: calc(100% + clamp(0px, 3vw, 40px));
     margin-left: -28px;
     margin-left: calc(-1 * clamp(0px, 3vw, 40px));
-    background: #0d0d0d;
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+    background: #0b0b0b;
+    border: 3px solid #00ff88;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 255, 136, 0.2);
 }
 
 .editorial-photo-wrap img{
@@ -1709,15 +1719,15 @@ footer{
     font-size: clamp(2.8rem, 5.5vw, 4.1rem);
     font-weight: 700;
     line-height: 0.9;
-    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.72);
 }
 
 .signature-role{
     display: block;
     font-size: clamp(0.85rem, 1.3vw, 0.98rem);
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: 0.4px;
-    color: #f5efe9;
+    color: #00ff88;
     margin-top: 2px;
 }
 
@@ -1725,7 +1735,7 @@ footer{
     text-align: right;
     font-size: 13px;
     font-weight: 500;
-    color: #3f3a36;
+    color: #8b95a8;
     margin-top: clamp(14px, 2vw, 20px);
 }
 
