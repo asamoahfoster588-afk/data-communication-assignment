@@ -1530,42 +1530,71 @@ footer{
 /* ABOUT PAGE */
 
 .about-page,
-.resources-page{
+.resources-page,
+.topics-page{
     padding: 120px 0 clamp(56px, 7vw, 90px);
 }
 
 .about-page-header,
-.resources-page-header{
+.resources-page-header,
+.topics-page-header{
     width: min(92%, 1280px);
     margin: 0 auto clamp(28px, 4vw, 44px);
     text-align: center;
 }
 
 .about-page-header h1,
-.resources-page-header h1{
+.resources-page-header h1,
+.topics-page-header h1{
     font-size: clamp(2rem, 4.5vw, 3.25rem);
     line-height: 1.2;
     margin-bottom: 12px;
 }
 
 .about-page-header h1 span,
-.resources-page-header h1 span{
+.resources-page-header h1 span,
+.topics-page-header h1 span{
     color: #00ff88;
 }
 
-.resources-page-header p{
+.resources-page-header p,
+.topics-page-header p{
     color: #cfcfcf;
     max-width: 680px;
     margin: 0 auto;
     font-size: clamp(0.98rem, 1.7vw, 1.1rem);
 }
 
-.about-page-section{
+.about-page-section,
+.topics-page-section{
     padding: 0;
 }
 
 .resources-page-section{
     padding: clamp(28px, 4vw, 48px) 0;
+}
+
+.topic-badge{
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #00ff88;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.topics-page-actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(28px, 4vw, 44px);
 }
 
 .about-actions{
@@ -1578,7 +1607,8 @@ footer{
 
 @media(max-width: 900px){
     .about-page,
-    .resources-page{
+    .resources-page,
+    .topics-page{
         padding-top: 96px;
     }
 
